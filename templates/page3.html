@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <title>Energy Meter</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f6fa;
+            margin:0;
+            padding:20px;
+        }
+
+        header{
+            background:#003366;
+            color:white;
+            padding:15px;
+            text-align:center;
+            border-radius:8px;
+            margin-bottom:20px;
+        }
+
+        .card{
+            background:white;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:8px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        input{
+            width:100%;
+            padding:8px;
+            margin-top:8px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        #result{
+            margin-top:10px;
+            font-weight:bold;
+            color:#003366;
+        }
+    </style>
+
+    <!-- Login Check -->
+    <script>
+        
+    </script>
+</head>
+
+<body>
+
+<nav style="background:#333;padding:10px;">
+ <nav>
+    <a href="/history" style="color:white;">History</a> |
+  <a href="/">Login</a> |
+  <a href="/dashboard">Dashboard</a> |
+  <a href="/meter">Meter</a> |
+  <a href="/appliance">Appliance</a> |
+  <a href="/usage">Usage</a> |
+  <a href="/settings">Settings</a> |
+  <a href="/live">Live</a> |
+  <a href="/logout">Logout</a>
+</nav>
+</nav>
+
+<header>
+    <h2>Energy Meter Page</h2>
+    <p>Meter Reading & Charge Calculation</p>
+</header>
+
+<div class="card">
+    <h3>Previous Meter Reading</h3>
+    <input type="number" id="prev" placeholder="Enter previous reading" min="0">
+</div>
+
+<div class="card">
+    <h3>Current Meter Reading</h3>
+    <input type="number" id="curr" placeholder="Enter current reading" min="0">
+</div>
+
+<div class="card">
+    <<button onclick="calculate()">Calculate & Save</button>
+
+<form id="saveForm" method="POST" action="/save_usage" style="display:none;">
+    <input type="hidden" name="units" id="unitsField">
+    <input type="hidden" name="cost" id="costField">
+</form>
+    <p id="result">--</p>
+</div>
+
+<!-- Calculation Script -->
+<script>
+function calculate() {
+
+    let prev = Number(document.getElementById("prev").value);
+    let curr = Number(document.getElementById("curr").value);
+
+    if(curr < prev){
+        document.getElementById("result").innerText =
+        "Invalid Reading";
+        return;
+    }
+
+    let units = curr - prev;
+    let rate = 6;
+    let charge = units * rate;
+
+    document.getElementById("result").innerText =
+        "Units: " + units + " | ₹" + charge;
+
+    // Send to backend
+    document.getElementById("unitsField").value = units;
+    document.getElementById("costField").value = charge;
+
+    document.getElementById("saveForm").submit();
+}
+</script>
+
+<!-- External Script -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<!-- Logout Function -->
+<script>
+function logout(){
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

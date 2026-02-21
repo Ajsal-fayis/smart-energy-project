@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Usage History</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<nav style="background:#333;padding:10px;">
+    <a href="/history" style="color:white;">History</a> |
+  <a href="/dashboard" style="color:white;">Dashboard</a> |
+  <a href="/meter" style="color:white;">Meter</a> |
+  <a href="/usage" style="color:white;">Usage</a> |
+  <a href="/history" style="color:white;">History</a> |
+  <a href="/logout" style="color:white;">Logout</a>
+</nav>
+
+<div class="container">
+
+<h2>Energy Usage History</h2>
+
+<!-- TABLE -->
+<table border="1" width="100%" cellpadding="8">
+
+<tr>
+<th>Date</th>
+<th>Units</th>
+<th>Cost (₹)</th>
+</tr>
+
+{% for r in records %}
+<tr>
+<td>{{ r[2] }}</td>
+<td>{{ r[0] }}</td>
+<td>{{ r[1] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<!-- CHART -->
+<canvas id="myChart"></canvas>
+
+</div>
+
+<script>
+
+let labels = [];
+let units = [];
+
+{% for r in records %}
+labels.push("{{ r[2] }}");
+units.push({{ r[0] }});
+{% endfor %}
+
+const data = {
+  labels: labels,
+  datasets: [{
+    label: 'Energy Units',
+    data: units,
+    fill: false,
+    borderColor: 'blue',
+    tension: 0.1
+  }]
+};
+
+const config = {
+  type: 'line',
+  data: data
+};
+
+new Chart(
+  document.getElementById('myChart'),
+  config
+);
+
+</script>
+
+</body>
+</html>

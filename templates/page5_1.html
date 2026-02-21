@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <title>Settings</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            transition: 0.3s;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            margin-top: 50px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2, h3 {
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 15px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Dark Theme */
+        .dark {
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        .dark .container {
+            background-color: #1e1e1e;
+            box-shadow: 0px 0px 10px black;
+        }
+    </style>
+    <script>
+
+</script>
+</head>
+
+<body id="body">
+<nav style="background:#333;padding:10px;">
+  <nav>
+    
+ <a href="/history" style="color:white;">History</a> |
+  <a href="/">Login</a> |
+  <a href="/dashboard">Dashboard</a> |
+  <a href="/meter">Meter</a> |
+  <a href="/appliance">Appliance</a> |
+  <a href="/usage">Usage</a> |
+  <a href="/settings">Settings</a> |
+  <a href="/live">Live</a> |
+ <a href="/logout">Logout</a>
+</nav>
+</nav>
+
+
+<div class="container">
+    <h2>Settings</h2>
+
+    <h3>Alert Settings</h3>
+    <input type="checkbox" checked>
+    <label>Enable Energy Alerts</label><br><br>
+
+    <h3>Theme Settings</h3>
+    <input type="radio" name="theme" onclick="lightTheme()" checked>
+    <label>Light Theme</label><br><br>
+
+    <input type="radio" name="theme" onclick="darkTheme()">
+    <label>Dark Theme</label><br><br>
+
+    <button>Save Settings</button>
+</div>
+
+<script>
+    function darkTheme() {
+        document.getElementById("body").classList.add("dark");
+    }
+
+    function lightTheme() {
+        document.getElementById("body").classList.remove("dark");
+    }
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+function logout(){
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

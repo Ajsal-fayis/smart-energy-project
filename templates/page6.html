@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appliance Live Reading</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #333;
+}
+
+.container {
+    background: white;
+    width: 420px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #003366;
+}
+
+.appliance-title {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #eef3f7;
+    border-radius: 8px;
+}
+
+.live-box {
+    background: #f8fbff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.live-value {
+    font-size: 22px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 10px;
+    background: #f2f6fa;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+
+<script>
+
+</script>
+</head>
+
+<body>
+
+<nav style="background:#333;padding:10px; position:fixed; top:0; width:100%; z-index:1000;">
+  <nav>
+    <a href="/history" style="color:white;">History</a> |
+  <a href="/">Login</a> |
+  <a href="/dashboard">Dashboard</a> |
+  <a href="/meter">Meter</a> |
+  <a href="/appliance">Appliance</a> |
+  <a href="/usage">Usage</a> |
+  <a href="/settings">Settings</a> |
+  <a href="/live">Live</a> |
+ <a href="/logout">Logout</a>
+</nav>
+</nav>
+
+<div class="container">
+
+    <h2>Appliance Live Energy Reading</h2>
+
+    <div class="appliance-title" id="applianceName">
+        Selected Appliance: Air Conditioner
+    </div>
+
+    <div class="live-box">
+        Current Voltage:
+        <div class="live-value" id="voltage">230 V</div>
+
+        Current (Amps):
+        <div class="live-value" id="current">0 A</div>
+
+        Live Power:
+        <div class="live-value" id="power">0 W</div>
+    </div>
+
+    <button onclick="calculateEnergy()">
+        Calculate Energy for 1 Hour
+    </button>
+
+    <div class="result" id="result">--</div>
+
+</div>
+
+<script>
+let voltage = 230; // standard voltage
+let current = 0;
+let power = 0;
+
+// Simulating automatic current detection
+setInterval(() => {
+
+    current = (Math.random() * 5 + 2).toFixed(2); 
+    power = (voltage * current).toFixed(2);
+
+    document.getElementById("current").innerText = current + " A";
+    document.getElementById("power").innerText = power + " W";
+
+}, 2000);
+
+function calculateEnergy() {
+
+    let energy = power / 1000; // kWh for 1 hour
+    let rate = 6; // ₹ per unit
+    let cost = energy * rate;
+
+    document.getElementById("result").innerHTML =
+        "Energy (1 hour): " + energy.toFixed(2) + " kWh" +
+        "<br>Estimated Cost: ₹" + cost.toFixed(2);
+}
+
+function logout(){
+
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "login.html";
+}
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script>
+    </script>
+
+</body>
+</html>

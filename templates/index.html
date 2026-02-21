@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Home Energy Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+
+  
+
+</script>
+</head>
+<body>
+<nav style="background:#333;padding:10px;">
+  <nav>
+    <a href="/history" style="color:white;">History</a> |
+  <a href="/">Login</a> |
+  <a href="/dashboard">Dashboard</a> |
+  <a href="/meter">Meter</a> |
+  <a href="/appliance">Appliance</a> |
+  <a href="/usage">Usage</a> |
+  <a href="/settings">Settings</a> |
+  <a href="/live">Live</a> |
+ <a href="/logout">Logout</a>
+</nav>
+</nav>
+
+
+  <header>
+    <h2>Smart Home Energy Tracking</h2>
+    <p>Home / Dashboard</p>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h3>Current Load</h3>
+      <p><span id="currentLoad">1.8</span> kW</p>
+    </div>
+
+    <div class="card">
+      <h3>Today's Usage</h3>
+      <p><span id="todayUnits">6.5</span> Units</p>
+    </div>
+
+    <div class="card">
+      <h3>Remaining Units</h3>
+      <p><span id="remainingUnits">120</span> Units</p>
+    </div>
+  </section>
+
+  <section class="budget">
+    <h3>Budget Status</h3>
+    <p>Used: ₹<span id="usedAmount">850</span> / ₹<span id="totalBudget">2000</span></p>
+    <div class="progress-bar">
+      <div class="progress" id="progressBar"></div>
+    </div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
